@@ -1,0 +1,3 @@
+import api from './api';
+export const productService={getAll:(params)=>api.get('/products',{params}),getById:(id)=>api.get(`/products/${id}`),create:(data)=>api.post('/products',data),update:(id,data)=>api.patch(`/products/${id}`,data),remove:(id)=>api.delete(`/products/${id}`)};
+export const orderService={create:(data)=>api.post('/orders',data),myOrders:()=>api.get('/orders/my-orders'),get:(id)=>api.get(`/orders/${id}`),cancel:(id)=>api.patch(`/orders/${id}/cancel`),adminOrders:()=>api.get('/orders/admin/orders'),updateStatus:(id,status)=>api.patch(`/orders/admin/orders/${id}/status`,{orderStatus:status}),dashboard:()=>api.get('/orders/admin/dashboard')};

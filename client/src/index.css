@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #1d1d1a;
+  --muted: #77766e;
+  --cream: #f6f3ec;
+  --ivory: #fbfaf7;
+  --sand: #ded8ca;
+  --line: #ded9cd;
+  --wine: #5d4a3d;
+  font-family: Inter, Avenir, Helvetica, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--cream);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; background: var(--cream); }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+img { display: block; max-width: 100%; }
+a { transition: color 180ms ease, opacity 180ms ease; }
+
+::selection { background: #cbc2ad; color: #1d1d1a; }
+
+.container-page { width: min(1280px, calc(100% - 48px)); margin-inline: auto; }
+
+.eyebrow {
+  font-size: .68rem;
+  line-height: 1;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  font-weight: 750;
+}
+
+h1, h2, h3 {
+  color: var(--ink);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  letter-spacing: -.035em;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  min-height: 46px;
+  border: 1px solid var(--ink);
+  border-radius: 1px;
+  background: var(--ink);
+  color: #fff;
+  padding: .78rem 1.35rem;
+  text-decoration: none;
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .025em;
+  transition: background 220ms ease, color 220ms ease, transform 220ms ease, box-shadow 220ms ease;
+}
+
+.btn:hover { background: #393934; border-color: #393934; box-shadow: 0 10px 24px rgba(29,29,26,.12); transform: translateY(-1px); }
+.btn:disabled { cursor: not-allowed; opacity: .55; transform: none; box-shadow: none; }
+.btn-outline { background: transparent; color: var(--ink); }
+.btn-outline:hover { background: var(--ink); color: #fff; }
+
+input, textarea, select {
+  border-radius: 1px;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+input:focus, textarea:focus, select:focus {
+  border-color: var(--ink) !important;
+  box-shadow: 0 0 0 3px rgba(29,29,26,.06);
+  outline: none;
+}
+
+.card-shadow { box-shadow: 0 18px 50px rgba(44,42,34,.08); }
+.skeleton { background: linear-gradient(90deg, #ebe6da 25%, #f8f6ef 50%, #ebe6da 75%); background-size: 200% 100%; animation: shimmer 1.4s infinite; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+header { box-shadow: 0 1px 0 rgba(29,29,26,.04); }
+nav a { position: relative; }
+nav a::after { content: ''; position: absolute; left: 0; right: 100%; bottom: -7px; height: 1px; background: var(--ink); transition: right 180ms ease; }
+nav a:hover::after { right: 0; }
+
+@media (max-width: 640px) {
+  .container-page { width: calc(100% - 28px); }
+}
