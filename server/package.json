@@ -10,6 +10,7 @@
     "dev": "nodemon server.js",
     "start": "node server.js",
     "seed": "node scripts/seed.js",
+    "create-admin": "node scripts/createAdmin.js",
     "test": "vitest run"
   },
   "keywords": [],
