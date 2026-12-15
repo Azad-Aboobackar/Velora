@@ -33,6 +33,11 @@ if(process.env.NODE_ENV!=='test'){
     console.error('JWT_SECRET is required when NODE_ENV=production');
     process.exit(1);
   }
-  connectDB().then(()=>app.listen(process.env.PORT||5001,()=>console.log(`VELORA API running on ${process.env.PORT||5001}`))).catch(console.error);
+  const port=Number(process.env.PORT)||5001;
+  connectDB().then(()=>{
+    app.listen(port,'0.0.0.0',()=>{
+      console.log(`VELORA API running on 0.0.0.0:${port}`);
+    });
+  }).catch(console.error);
 }
 export default app;
